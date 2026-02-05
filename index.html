@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CA Team Operations Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>CA Team Operations Dashboard</h1>
+        <p>
+          A single workspace for attendance, activity tracking, article updates,
+          audit team assignment, leave requests, and evidence uploads.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <span id="todayDate"></span>
+        <button id="clearDataBtn" class="danger-outline">Reset Demo Data</button>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <section class="card">
+        <h2>Team Directory</h2>
+        <form id="memberForm" class="stack-form">
+          <label>
+            Full Name
+            <input name="name" required />
+          </label>
+          <label>
+            Designation
+            <input name="designation" placeholder="Audit Manager / Article Assistant" required />
+          </label>
+          <label>
+            Location
+            <input name="location" placeholder="Mumbai / Client Site" required />
+          </label>
+          <button type="submit">Add Team Member</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="memberTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Attendance Register</h2>
+        <form id="attendanceForm" class="stack-form">
+          <label>
+            Team Member
+            <select name="memberId" id="attendanceMember" required></select>
+          </label>
+          <label>
+            Date
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            Status
+            <select name="status" required>
+              <option value="Present">Present</option>
+              <option value="Work From Home">Work From Home</option>
+              <option value="On Client Site">On Client Site</option>
+              <option value="Absent">Absent</option>
+            </select>
+          </label>
+          <button type="submit">Mark Attendance</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Daily Activity Log</h2>
+        <form id="activityForm" class="stack-form">
+          <label>
+            Team Member
+            <select name="memberId" id="activityMember" required></select>
+          </label>
+          <label>
+            Date
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            Task / Work Done Today
+            <textarea name="task" rows="3" required></textarea>
+          </label>
+          <label>
+            Current Assignment
+            <input name="assignment" placeholder="Statutory Audit - ABC Ltd" required />
+          </label>
+          <label>
+            Location
+            <input name="location" placeholder="Office / Client Site" required />
+          </label>
+          <button type="submit">Log Activity</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Date</th>
+                <th>Task</th>
+                <th>Assignment</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="activityTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Audit Team Allocation</h2>
+        <form id="auditForm" class="stack-form">
+          <label>
+            Engagement Name
+            <input name="engagement" required />
+          </label>
+          <label>
+            Team Member
+            <select name="memberId" id="auditMember" required></select>
+          </label>
+          <label>
+            Role on Engagement
+            <input name="role" placeholder="Lead / Reviewer / Field Staff" required />
+          </label>
+          <label>
+            Planned Start Date
+            <input type="date" name="startDate" required />
+          </label>
+          <button type="submit">Assign to Audit Team</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Engagement</th>
+                <th>Member</th>
+                <th>Role</th>
+                <th>Start Date</th>
+              </tr>
+            </thead>
+            <tbody id="auditTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>CA Articles & Daily Notes</h2>
+        <form id="articleForm" class="stack-form">
+          <label>
+            Title
+            <input name="title" placeholder="GST Updates - May" required />
+          </label>
+          <label>
+            Author
+            <input name="author" placeholder="CA / Article Name" required />
+          </label>
+          <label>
+            Summary
+            <textarea name="summary" rows="4" required></textarea>
+          </label>
+          <button type="submit">Publish Note</button>
+        </form>
+        <ul id="articleList" class="article-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Working Papers & Evidence Upload</h2>
+        <form id="evidenceForm" class="stack-form">
+          <label>
+            Engagement
+            <input name="engagement" required />
+          </label>
+          <label>
+            Uploaded By
+            <select name="memberId" id="evidenceMember" required></select>
+          </label>
+          <label>
+            Notes
+            <textarea name="notes" rows="2" required></textarea>
+          </label>
+          <label>
+            Select File (metadata only for demo)
+            <input type="file" name="file" required />
+          </label>
+          <button type="submit">Upload Entry</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Engagement</th>
+                <th>Uploader</th>
+                <th>File</th>
+                <th>Size</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Leave Application</h2>
+        <form id="leaveForm" class="stack-form">
+          <label>
+            Team Member
+            <select name="memberId" id="leaveMember" required></select>
+          </label>
+          <label>
+            Leave Type
+            <select name="type" required>
+              <option value="Casual Leave">Casual Leave</option>
+              <option value="Sick Leave">Sick Leave</option>
+              <option value="Compensatory Off">Compensatory Off</option>
+              <option value="Emergency Leave">Emergency Leave</option>
+            </select>
+          </label>
+          <label>
+            From
+            <input type="date" name="fromDate" required />
+          </label>
+          <label>
+            To
+            <input type="date" name="toDate" required />
+          </label>
+          <label>
+            Reason
+            <textarea name="reason" rows="2" required></textarea>
+          </label>
+          <button type="submit">Submit Leave Application</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Type</th>
+                <th>Duration</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="leaveTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
